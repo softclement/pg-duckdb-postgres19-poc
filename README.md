@@ -2,6 +2,8 @@
 
 Run DuckDB's vectorized engine **inside PostgreSQL 19** using the `pg_duckdb` extension.
 
+Repo: https://github.com/softclement/pg-duckdb-postgres19-poc
+
 ### Why `pgduckdb/pgduckdb:19-v1.2.2` and not `postgres:19`
 
 This lab uses `docker.io/pgduckdb/pgduckdb:19-v1.2.2` instead of the plain `docker.io/library/postgres:19`.
@@ -126,16 +128,20 @@ podman info --format 'rootless={{.Host.Security.Rootless}}'
 - Expected: a version number and `rootless=true`.
 - A warning `"/" is not a shared mount` can be ignored for this lab.
 
-### 2.3 Create folders
+### 2.3 Clone the repo
 
 ```bash
-mkdir -p ~/pgduckdb-poc/{sql,scripts,data}
+git clone https://github.com/softclement/pg-duckdb-postgres19-poc ~/pgduckdb-poc
 cd ~/pgduckdb-poc
+mkdir -p sql scripts data
 chmod 777 data
 ```
 
-- `data/` is shared with the container as `/data`.
+- The repo is cloned into `~/pgduckdb-poc`, the folder every command below assumes.
+- If `git` is missing: `sudo apt install -y git`.
+- `data/` is not in the repo (generated files). It is created here and shared with the container as `/data`.
 - `chmod 777` lets the container's `postgres` user write files into it.
+- The SQL and script files already exist in the repo. The `cat > ...` blocks below recreate them, so re-running them is safe.
 
 ### 2.4 Environment helper (with psql prompt)
 
